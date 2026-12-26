@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Tréninkový deník</title>
+<title>FitBook</title>
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Deník"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="FitBook"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#1c1d1f" media="(prefers-color-scheme:dark)">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <style>@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(archivo-ext.woff2) format("woff2");unicode-range:U+100-17F}
@@ -436,7 +436,7 @@ pa(d){const L=plan(d.p).items;if(d.i!=null)L[d.i].alt=[...(L[d.i].alt||[]),d.x];
 hdel(d){const u=snap();S.sessions=S.sessions.filter(s=>s.id!==d.i);upd();tst('Záznam smazán',u)},
 set(){dlg(`<h2 style="margin-top:0">Nastavení</h2><label for="bk">Záloha</label><p class="mut">Zkopíruj text a ulož ho třeba do Poznámek. Zpět ho vložíš sem a obnovíš.</p><textarea id="bk" rows="4">${e(snap())}</textarea><div class="row" style="margin-top:10px"><button class="b s" data-a="bcopy">Zkopírovat zálohu</button><button class="b s" data-a="bload">Obnovit z textu</button><button class="b s" data-a="bfile">Uložit zálohu jako soubor</button><button class="b s" data-a="bopen">Obnovit ze souboru</button><input type="file" id="bf" accept=".json,.txt,application/json,text/plain" hidden></div><p id="bm" role="status" style="margin:10px 0 0"></p>`)},
 async bcopy(){const t=$('#bk');try{await navigator.clipboard.writeText(t.value);$('#bm').textContent='Zkopírováno.'}catch{t.focus();t.select();$('#bm').textContent='Text je označený, zkopíruj ho ručně.'}},
-async bfile(){const n='denik-zaloha-'+today()+'.json',f=new File([snap()],n,{type:'application/json'});try{if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}$('#bm').textContent='Záloha připravená.'}catch(x){if(x.name!=='AbortError')$('#bm').textContent='Soubor se nepodařilo uložit. Použij Zkopírovat zálohu.'}},
+async bfile(){const n='fitbook-zaloha-'+today()+'.json',f=new File([snap()],n,{type:'application/json'});try{if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}$('#bm').textContent='Záloha připravená.'}catch(x){if(x.name!=='AbortError')$('#bm').textContent='Soubor se nepodařilo uložit. Použij Zkopírovat zálohu.'}},
 bopen(){const i=$('#bf');i.onchange=async()=>{const f=i.files[0];if(f){$('#bk').value=await f.text();A.bload()}};i.click()},
 bload(){let o;try{o=mig(JSON.parse($('#bk').value))}catch{}if(!okS(o)){$('#bm').textContent='Tohle není platná záloha. Vlož celý zkopírovaný text.';return}const u=snap();S=o;close();upd();tst('Záloha obnovena',u)},
 undemo(){const u=snap();S.sessions=[];S.meals=[];S.acts=[];S.demo=false;upd();tst('Ukázka smazána, plány zůstaly',u)},
